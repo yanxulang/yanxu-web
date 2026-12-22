@@ -1,7 +1,7 @@
 lock_version = 2
-manifest_checksum = "043b7f317c7a99ae4c0cb568e2b64409dde891bd03689b20ce011f4754c9c8c1"
-target = "aarch64-apple-darwin"
-generator = "1.1.12"
+manifest_checksum = "51e64bfc56f0ab88dc418e3d75207a12b2a01649751bc1f9bc03a142df5ebb18"
+target = "x86_64-unknown-linux-gnu"
+generator = "1.1.21"
 
 [root_dependencies]
 yanxu-http = "yanxu-http@1.0.0#17696d671b00-fb51be37d161486e"
@@ -19,7 +19,7 @@ source = "git:https://github.com/yanxulang/yanxu-http.git"
 revision = "07642984f9de2378c77894168076ca47eac240e5"
 checksum = "fb51be37d161486ec777dcb76a3042e721561bdc845459742d397b8ece5c1b4e"
 entry = "src/言序HTTP.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -35,7 +35,7 @@ source = "git:https://github.com/yanxulang/yanxu-log.git"
 revision = "6922c55e52b6c18f0c676519f022bc980905b9a6"
 checksum = "c54abeddd65b8ba4c3ffe45e3715683d5a3939390344d02c37f7e6fa88dae73e"
 entry = "src/言录.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -52,7 +52,7 @@ source = "git:https://github.com/yanxulang/yanju.git"
 revision = "8d5c206982325ae8ff9a258c87368f308bcd393a"
 checksum = "def74ca3b32fd5040bccce9ecd79fb139ce290a4e65a1def1f8b8deb3ae4732d"
 entry = "src/言据.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -68,7 +68,7 @@ source = "git:https://github.com/yanxulang/yanxu-request.git"
 revision = "74437f3bf9e317f8804ac9ba6a490a2f74360d33"
 checksum = "260517f98c8b726960683ee1644b9e8552909c80879f4fd2431013c095418123"
 entry = "src/言访.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.11"
 
 [package.dependencies]
@@ -87,7 +87,7 @@ source = "git:https://github.com/yanxulang/yanxu-retry.git"
 revision = "48c77a650a9a22a790e38be28b2d08ad7fc89128"
 checksum = "cd0ac68482a8e8e4698699fd7a2f8d9e95226b1c6aec664220d690413d84bb65"
 entry = "src/言韧.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.6"
 
 [package.dependencies]
@@ -103,7 +103,7 @@ source = "git:https://github.com/yanxulang/yanxu-html.git"
 revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"
 checksum = "c4335ec2dc93fb71617795c959a2a06c9b01e1c1734e0f3eee2ba141f5b07d4d"
 entry = "src/言序HTML.yx"
-target = "aarch64-apple-darwin"
+target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.1.12"
 
 [package.dependencies]
