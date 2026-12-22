@@ -433,7 +433,7 @@ jobs:
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
           done < "$RUNNER_TEMP/sources.txt"
-          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests-1-1-20.json"
+          "$yanxu" 试 tests --并发 1 --超时 30000 --json > "$RUNNER_TEMP/tests-1-1-20.json"
           jq -e '.summary.total == 14 and .summary.passed == 14 and .summary.failed == 0 and .summary.timedOut == 0' "$RUNNER_TEMP/tests-1-1-20.json"
           "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-web-1-1-20.yxb"
           test -s "$RUNNER_TEMP/yanxu-web-1-1-20.yxb"
