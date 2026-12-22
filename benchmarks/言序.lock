@@ -4,7 +4,7 @@ target = "aarch64-apple-darwin"
 generator = "1.1.12"
 
 [root_dependencies]
-yanxu-web = "yanxu-web@1.0.0#a5b4b144f221-e160e2a9c6ca6921"
+yanxu-web = "yanxu-web@1.0.0#a5b4b144f221-a23f43953d640b05"
 
 [root_dev_dependencies]
 
@@ -25,11 +25,11 @@ minimum_yanxu = ">=1.1.6"
 "默认" = "src/言序HTTP.yx"
 
 [[package]]
-id = "yanxu-web@1.0.0#a5b4b144f221-e160e2a9c6ca6921"
+id = "yanxu-web@1.0.0#a5b4b144f221-a23f43953d640b05"
 name = "yanxu-web"
 version = "1.0.0"
 source = "path:.."
-checksum = "e160e2a9c6ca6921704a56984a35bdc67331416f07b8119507892d34e48db5c9"
+checksum = "a23f43953d640b05645dd4e4953cb24f08042c8fd08f0d9baaa88e78280055ee"
 entry = "src/言序Web.yx"
 target = "aarch64-apple-darwin"
 minimum_yanxu = ">=1.1.12"
