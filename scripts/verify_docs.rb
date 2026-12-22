@@ -33,7 +33,7 @@ end
 abort "缺少文档或验收资产：#{missing_files.join('、')}" unless missing_files.empty?
 
 apis = [JSON.parse(default_api_path.read), JSON.parse(request_api_path.read)]
-expected_modules = { "言序Web" => 73, "言访测试" => 3 }
+expected_modules = { "言序Web" => 74, "言访测试" => 3 }
 
 apis.each do |api|
   abort "API 清单格式必须是 1" unless api.fetch("format_version") == 1
@@ -48,7 +48,7 @@ default_api = apis.find { |api| api.fetch("module") == "言序Web" }
 default_members = default_api.fetch("declarations").flat_map do |item|
   item.fetch("fields", []) + item.fetch("methods", [])
 end
-abort "言序Web公开成员应为 217，实际为 #{default_members.length}" unless default_members.length == 217
+abort "言序Web公开成员应为 222，实际为 #{default_members.length}" unless default_members.length == 222
 
 all_items = apis.flat_map do |api|
   api.fetch("declarations").flat_map do |item|
@@ -107,4 +107,4 @@ stale_hits = markdown_files.map do |file|
 end.compact
 abort "文档仍引用旧路径：\n#{stale_hits.join("\n")}" unless stale_hits.empty?
 
-puts "文档通过：#{markdown_files.length} 个 Markdown，76 个顶层声明，217 个默认模块成员"
+puts "文档通过：#{markdown_files.length} 个 Markdown，77 个顶层声明，222 个默认模块成员"
