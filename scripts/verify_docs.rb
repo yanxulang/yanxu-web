@@ -36,7 +36,7 @@ apis = [JSON.parse(default_api_path.read), JSON.parse(request_api_path.read)]
 expected_modules = { "言序Web" => 74, "言访测试" => 3 }
 
 apis.each do |api|
-  abort "API 清单格式必须是 1" unless api.fetch("format_version") == 1
+  abort "API 清单格式必须是 1 或 2" unless [1, 2].include?(api.fetch("format_version"))
   abort "API 清单语言必须是 yanxu" unless api.fetch("language") == "yanxu"
   module_name = api.fetch("module")
   expected_count = expected_modules.fetch(module_name) { abort "未知 API 模块：#{module_name}" }

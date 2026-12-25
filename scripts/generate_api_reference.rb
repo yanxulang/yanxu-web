@@ -18,6 +18,16 @@ def table(headers, rows)
   lines
 end
 
+def type_label(value, fallback = "任意")
+  return fallback if value.nil?
+  return value if value.is_a?(String)
+  if value.is_a?(Hash) && value["source"].is_a?(Hash) && value["source"]["segments"].is_a?(Array)
+    return value["source"]["segments"].join(".")
+  end
+
+  value.to_s
+end
+
 def render_module(api)
   declarations = api.fetch("declarations")
   lines = []
@@ -33,7 +43,7 @@ def render_module(api)
   lines << "### 常量"
   lines << ""
   lines.concat(table(["名称", "类型"], constants.map do |item|
-    [code(item.fetch("name")), code(item.fetch("type", "任意"))]
+    [code(item.fetch("name")), code(item["display_type"] || type_label(item["type"]))]
   end))
   lines << ""
   lines << "### 顶层函数"
@@ -48,8 +58,8 @@ def render_module(api)
     lines << "### #{kind} #{code(container.fetch('name'))}"
     lines << ""
     if container.fetch("kind") == "class"
-      superclass = container["superclass"]
-      protocols = container.fetch("protocols", [])
+      superclass = type_label(container["superclass"], nil)
+      protocols = container.fetch("protocols", []).map { |entry| type_label(entry) }
       relations = []
       relations << "父类 #{code(superclass)}" if superclass
       relations << "协议 #{protocols.map { |name| code(name) }.join('、')}" unless protocols.empty?
@@ -59,7 +69,7 @@ def render_module(api)
 
     fields = container.fetch("fields", [])
     lines.concat(table(["字段", "类型", "只读"], fields.map do |field|
-      [code(field.fetch("name")), code(field.fetch("type")), field.fetch("readonly") ? "是" : "否"]
+      [code(field.fetch("name")), code(field["display_type"] || type_label(field["type"])), field.fetch("readonly") ? "是" : "否"]
     end))
     lines << "" unless fields.empty?
 

@@ -20,19 +20,21 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: 0e66486b4723ba96ed0ee67a43f301a03da062d0 # yanxu 1.1.12
-      - name: 构建言序 1.1.12
-        env:
-          YANXU_BUILD_SHA: 0e66486b4723ba96ed0ee67a43f301a03da062d0
-        run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
+          ref: v1.2.1
+      - name: 构建言序 1.2.1
+        shell: bash
+        run: |
+          YANXU_BUILD_SHA="$(git -C .yanxu/toolchain rev-parse HEAD)" \
+            cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 工具链、清单、权限与项目结构
         shell: bash
         run: |
           set -euo pipefail
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
+          expected_sha="$(git -C .yanxu/toolchain rev-parse HEAD)"
           "$yanxu" 版本 --json > "$RUNNER_TEMP/yanxu-version.json"
-          jq -e '.schema_version == 2 and .version == "1.1.12" and
-            .commit_sha == "0e66486b4723ba96ed0ee67a43f301a03da062d0"' \
+          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "1.2.1" and
+            .commit_sha == $sha' \
             "$RUNNER_TEMP/yanxu-version.json"
           "$yanxu" 包 .
           "$yanxu" 包 examples
@@ -47,17 +49,17 @@ jobs:
             test -s "$file"
           done
 
-          test "$(find src -type f -name '*.yx' | wc -l)" -eq 3
+          test "$(find src -type f -name '*.yx' | wc -l)" -eq 14
           test "$(find tests -type f -name '*.yx' | wc -l)" -eq 14
           test "$(find examples -type f -name '*.yx' | wc -l)" -eq 3
           test "$(find benchmarks -type f -name '*.yx' | wc -l)" -eq 1
-          test "$(find src tests examples benchmarks -type f -name '*.yx' | wc -l)" -eq 21
+          test "$(find src tests examples benchmarks -type f -name '*.yx' | wc -l)" -eq 32
           test "$(find . -type f -name '*.md' -not -path './.yanxu/*' | wc -l)" -eq 14
 
           grep -Fxq '格式 = 2' 言序.toml
           grep -Fxq '名称 = "yanxu-web"' 言序.toml
           grep -Fxq '版本 = "1.0.1"' 言序.toml
-          grep -Fxq '言序 = ">=1.1.12"' 言序.toml
+          grep -Fxq '言序 = ">=1.2.1"' 言序.toml
           grep -Fxq '许可 = "MIT"' 言序.toml
           grep -Fxq '公 定 版本：文 为 「1.0.1」；' src/言序Web.yx
           grep -Fxq '公 定 版本：文 为 「1.0.1」；' src/言标.yx
@@ -75,7 +77,7 @@ jobs:
           for manifest in examples/言序.toml benchmarks/言序.toml; do
             grep -Fxq '格式 = 2' "$manifest"
             grep -Fxq '版本 = "1.0.1"' "$manifest"
-            grep -Fxq '言序 = ">=1.1.12"' "$manifest"
+            grep -Fxq '言序 = ">=1.2.1"' "$manifest"
             grep -Fxq '许可 = "MIT"' "$manifest"
             grep -Fxq '文件 = []' "$manifest"
             grep -Fxq '网络 = []' "$manifest"
@@ -127,7 +129,7 @@ jobs:
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           source_list="$RUNNER_TEMP/yanxu-web-sources.txt"
           find src tests examples benchmarks -type f -name '*.yx' -print | sort > "$source_list"
-          test "$(wc -l < "$source_list")" -eq 21
+          test "$(wc -l < "$source_list")" -eq 32
           while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
@@ -182,7 +184,7 @@ jobs:
           "$yanxu" 试 src --并发 1 --json > "$RUNNER_TEMP/src-cases.json"
           "$yanxu" 试 examples --并发 1 --json > "$RUNNER_TEMP/example-cases.json"
           "$yanxu" 试 benchmarks --并发 1 --json > "$RUNNER_TEMP/benchmark-cases.json"
-          jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0' \
+          jq -e '.summary.total == 14 and .summary.passed == 14 and .summary.failed == 0' \
             "$RUNNER_TEMP/src-cases.json"
           jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0' \
             "$RUNNER_TEMP/example-cases.json"
@@ -233,7 +235,7 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard)"
 
   compatibility:
-    name: 言序 1.1.12 · ${{ matrix.os }}
+    name: 言序 1.2.1 · ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
@@ -246,11 +248,12 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: 0e66486b4723ba96ed0ee67a43f301a03da062d0 # yanxu 1.1.12
+          ref: v1.2.1
       - name: 构建最低言序
-        env:
-          YANXU_BUILD_SHA: 0e66486b4723ba96ed0ee67a43f301a03da062d0
-        run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
+        shell: bash
+        run: |
+          YANXU_BUILD_SHA="$(git -C .yanxu/toolchain rev-parse HEAD)" \
+            cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 跨平台格式、规格、示例、对照与构建
         shell: bash
         run: |
@@ -268,9 +271,10 @@ jobs:
             YANXU_CACHE="$RUNNER_TEMP/yanxu-cache"
           fi
           export YANXU_CACHE
+          expected_sha="$(git -C .yanxu/toolchain rev-parse HEAD)"
           "$yanxu" 版本 --json > "$RUNNER_TEMP/version.json"
-          jq -e '.version == "1.1.12" and
-            .commit_sha == "0e66486b4723ba96ed0ee67a43f301a03da062d0"' "$RUNNER_TEMP/version.json"
+          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "1.2.1" and
+            .commit_sha == $sha' "$RUNNER_TEMP/version.json"
 
           cp 言序.lock "$RUNNER_TEMP/root-committed.lock"
           cp examples/言序.lock "$RUNNER_TEMP/examples-committed.lock"
@@ -285,7 +289,7 @@ jobs:
             input="$1"
             output="$2"
             if [[ "$RUNNER_OS" == "Windows" ]]; then
-              # 1.1.12 会把原生路径分隔符计入包摘要；保留其余包图字段逐字节比较。
+              # 兼容 Windows 原生路径分隔符差异，保留其余包图字段逐字节比较。
               sed -E -e '/^generator = /d' -e '/^target = /d' -e '/^checksum = /d' \
                 -e 's/(#[0-9a-f]{12}-)[0-9a-f]{16}/\1<platform>/g' "$input" > "$output"
             else
@@ -323,7 +327,7 @@ jobs:
 
           find src tests examples benchmarks -type f -name '*.yx' -print | sort \
             > "$RUNNER_TEMP/sources.txt"
-          test "$(wc -l < "$RUNNER_TEMP/sources.txt")" -eq 21
+          test "$(wc -l < "$RUNNER_TEMP/sources.txt")" -eq 32
           while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
@@ -335,7 +339,7 @@ jobs:
           "$yanxu" 试 src --并发 1 --json > "$RUNNER_TEMP/src-cases.json"
           "$yanxu" 试 examples --并发 1 --json > "$RUNNER_TEMP/example-cases.json"
           "$yanxu" 试 benchmarks --并发 1 --json > "$RUNNER_TEMP/benchmark-cases.json"
-          jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0' \
+          jq -e '.summary.total == 14 and .summary.passed == 14 and .summary.failed == 0' \
             "$RUNNER_TEMP/src-cases.json"
           jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0' \
             "$RUNNER_TEMP/example-cases.json"
@@ -408,7 +412,7 @@ jobs:
           fi
 
   strict-type-check:
-    name: 言序 1.1.20 · 严格类型与构建
+    name: 言序 1.2.1 · 严格类型与构建
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -417,24 +421,26 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: 5ccfd2503693d0ab7d2ca27dcca525d219e2b16d # yanxu 1.1.20
-      - name: 构建言序 1.1.20
-        env:
-          YANXU_BUILD_SHA: 5ccfd2503693d0ab7d2ca27dcca525d219e2b16d
-        run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
+          ref: v1.2.1
+      - name: 构建言序 1.2.1
+        shell: bash
+        run: |
+          YANXU_BUILD_SHA="$(git -C .yanxu/toolchain rev-parse HEAD)" \
+            cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --release --bin yanxu
       - name: 严格格式、静态类型检查、规格与 YXB 构建
         shell: bash
         run: |
           set -euo pipefail
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
-          export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache-1-1-20"
+          export YANXU_CACHE="$RUNNER_TEMP/yanxu-cache-1-2-1"
           find src tests examples benchmarks -type f -name '*.yx' -print | sort > "$RUNNER_TEMP/sources.txt"
+          test "$(wc -l < "$RUNNER_TEMP/sources.txt")" -eq 32
           while IFS= read -r file; do
             "$yanxu" 格 "$file" | cmp - "$file"
             "$yanxu" 查 "$file"
           done < "$RUNNER_TEMP/sources.txt"
-          "$yanxu" 试 tests --并发 1 --超时 30000 --json > "$RUNNER_TEMP/tests-1-1-20.json"
-          jq -e '.summary.total == 14 and .summary.passed == 14 and .summary.failed == 0 and .summary.timedOut == 0' "$RUNNER_TEMP/tests-1-1-20.json"
-          "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-web-1-1-20.yxb"
-          test -s "$RUNNER_TEMP/yanxu-web-1-1-20.yxb"
+          "$yanxu" 试 tests --并发 1 --超时 30000 --json > "$RUNNER_TEMP/tests-1-2-1.json"
+          jq -e '.summary.total == 14 and .summary.passed == 14 and .summary.failed == 0 and .summary.timedOut == 0' "$RUNNER_TEMP/tests-1-2-1.json"
+          "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-web-1-2-1.yxb"
+          test -s "$RUNNER_TEMP/yanxu-web-1-2-1.yxb"
 
