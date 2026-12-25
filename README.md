@@ -2,15 +2,15 @@
 
 [![CI](https://github.com/yanxulang/yanxu-web/actions/workflows/ci.yml/badge.svg)](https://github.com/yanxulang/yanxu-web/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Yanxu 1.1.12](https://img.shields.io/badge/言序-1.1.12-b33.svg)](https://github.com/yanxulang/yanxu)
+[![Yanxu 1.2.1](https://img.shields.io/badge/言序-1.2.1-b33.svg)](https://github.com/yanxulang/yanxu)
 
 言枢是言序的 Web 应用框架，技术包名为`yanxu-web`。它把`yanxu-http`的协议对象、`yanxu-html`的安全节点、言据数据交换和言标模板组织成显式、可测试的服务端 API。
 
-当前稳定版本为`1.0.0`：受预算约束的路由与中间件、JSON/言据协商、Cookie、可注入会话存储、同源双提交 CSRF、条件与范围静态响应、显式 OpenAPI 元数据边界，以及与言访互通的无端口测试传输均进入稳定兼容面。
+当前稳定版本为`1.1.0`：受预算约束的路由与中间件、JSON/言据协商、Cookie、可注入会话存储、同源双提交 CSRF、条件与范围静态响应、显式 OpenAPI 元数据边界，以及与言访互通的无端口测试传输均进入稳定兼容面。
 
 ## 安装
 
-最低言序版本为`1.1.12`。当前发布线可这样安装：
+最低言序版本为`1.2.1`。当前发布线可这样安装：
 
 ```sh
 yanbao add web --version '^1.0'

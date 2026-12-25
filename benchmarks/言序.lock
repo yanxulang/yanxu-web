@@ -1,10 +1,10 @@
 lock_version = 2
-manifest_checksum = "cce6630523f5aedded41f1f2b3987b1b11bd914424f1a950d3d6b3f0518ceb42"
+manifest_checksum = "ecf99c7f0117c92e2adbbe63fc0768d0042afe403c1f94f8d872ac1d64b6e57d"
 target = "x86_64-unknown-linux-gnu"
 generator = "1.2.1"
 
 [root_dependencies]
-yanxu-web = "yanxu-web@1.0.1#a5b4b144f221-4070f6b98801bdbd"
+yanxu-web = "yanxu-web@1.1.0#a5b4b144f221-284d44b4ca87fe65"
 
 [root_dev_dependencies]
 
@@ -25,11 +25,11 @@ minimum_yanxu = ">=1.1.6"
 "默认" = "src/言序HTTP.yx"
 
 [[package]]
-id = "yanxu-web@1.0.1#a5b4b144f221-4070f6b98801bdbd"
+id = "yanxu-web@1.1.0#a5b4b144f221-284d44b4ca87fe65"
 name = "yanxu-web"
-version = "1.0.1"
+version = "1.1.0"
 source = "path:.."
-checksum = "4070f6b98801bdbd1a9cdd7bfd84a2924dfe1cff82697b37339ef0e4ccb38f3c"
+checksum = "284d44b4ca87fe658875f2e0e0edcd844092d464d69f2c4e429b4d2c60a6c53c"
 entry = "src/言序Web.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.2.1"
