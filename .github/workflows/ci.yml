@@ -58,12 +58,12 @@ jobs:
 
           grep -Fxq '格式 = 2' 言序.toml
           grep -Fxq '名称 = "yanxu-web"' 言序.toml
-          grep -Fxq '版本 = "1.1.0"' 言序.toml
+          grep -Fxq '版本 = "1.1.1"' 言序.toml
           grep -Fxq '言序 = ">=1.2.1"' 言序.toml
           grep -Fxq '许可 = "MIT"' 言序.toml
-          grep -Fxq '公 定 版本：文 为 「1.1.0」；' src/基础.yx
-          grep -Fxq '公 定 版本：文 为 「1.1.0」；' src/言序Web.yx
-          grep -Fxq '公 定 版本：文 为 「1.1.0」；' src/言标.yx
+          grep -Fxq '公 定 版本：文 为 「1.1.1」；' src/基础.yx
+          grep -Fxq '公 定 版本：文 为 「1.1.1」；' src/言序Web.yx
+          grep -Fxq '公 定 版本：文 为 「1.1.1」；' src/言标.yx
           grep -Fxq '文件 = ["."]' 言序.toml
           grep -Fxq '网络 = []' 言序.toml
           grep -Fxq 'TCP监听 = ["127.0.0.1", "::1", "localhost"]' 言序.toml
@@ -77,7 +77,7 @@ jobs:
 
           for manifest in examples/言序.toml benchmarks/言序.toml; do
             grep -Fxq '格式 = 2' "$manifest"
-            grep -Fxq '版本 = "1.1.0"' "$manifest"
+            grep -Fxq '版本 = "1.1.1"' "$manifest"
             grep -Fxq '言序 = ">=1.2.1"' "$manifest"
             grep -Fxq '许可 = "MIT"' "$manifest"
             grep -Fxq '文件 = []' "$manifest"
@@ -110,8 +110,8 @@ jobs:
           test "$(sed -n '/^\[root_dependencies\]/,/^\[root_dev_dependencies\]/p' examples/言序.lock | grep -c ' = ')" -eq 2
           test "$(grep -c '^\[\[package\]\]$' benchmarks/言序.lock)" -eq 7
           test "$(sed -n '/^\[root_dependencies\]/,/^\[root_dev_dependencies\]/p' benchmarks/言序.lock | grep -c ' = ')" -eq 1
-          grep -Fq 'yanxu-web = "yanxu-web@1.1.0#' examples/言序.lock
-          grep -Fq 'yanxu-web = "yanxu-web@1.1.0#' benchmarks/言序.lock
+          grep -Fq 'yanxu-web = "yanxu-web@1.1.1#' examples/言序.lock
+          grep -Fq 'yanxu-web = "yanxu-web@1.1.1#' benchmarks/言序.lock
           grep -Fq 'source = "path:.."' examples/言序.lock
           grep -Fq 'source = "path:.."' benchmarks/言序.lock
           path_checksum() {
