@@ -24,13 +24,13 @@
 
 定 数据：典 为 响应.解析言据（）；
 
-若 （数据【「姓名」】 不等于 「子衿」） 则
+若 数据【「姓名」】 不等于 「子衿」 则
     抛 「YANSHU_EXAMPLE_RESPONSE：无端口言据回显结果不一致」；
 终
 
 定 文档：典 为 应用.生成OpenAPI（言枢.OpenAPI提供器（生成文档））；
 
-若 （文档【「paths」】【「/echo」】【「post」】【「operationId」】 不等于 「echo.create」） 则
+若 文档【「paths」】【「/echo」】【「post」】【「operationId」】 不等于 「echo.create」 则
     抛 「YANSHU_EXAMPLE_OPENAPI：OpenAPI 操作标识不一致」；
 终
 
