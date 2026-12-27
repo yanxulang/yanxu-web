@@ -4,7 +4,7 @@ target = "x86_64-unknown-linux-gnu"
 generator = "1.5.0"
 
 [root_dependencies]
-yanxu-web = "yanxu-web@1.2.0#a5b4b144f221-325c4989b17d6cc0"
+yanxu-web = "yanxu-web@1.2.0#a5b4b144f221-17099e1f6057406f"
 "言据" = "言据@1.2.0#9f376cc5bbdb-def74ca3b32fd504"
 
 [root_dev_dependencies]
@@ -26,11 +26,11 @@ minimum_yanxu = ">=1.1.6"
 "默认" = "src/言序HTTP.yx"
 
 [[package]]
-id = "yanxu-web@1.2.0#a5b4b144f221-325c4989b17d6cc0"
+id = "yanxu-web@1.2.0#a5b4b144f221-17099e1f6057406f"
 name = "yanxu-web"
 version = "1.2.0"
 source = "path:.."
-checksum = "325c4989b17d6cc0331ef9bb773e2e6bf131d8059f1266b84c22da49ad68b576"
+checksum = "17099e1f6057406f8f737d924a51851af40857d892e248504f37ef130631da39"
 entry = "src/言序Web.yx"
 target = "x86_64-unknown-linux-gnu"
 minimum_yanxu = ">=1.5.0"
