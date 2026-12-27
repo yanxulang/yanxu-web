@@ -34,11 +34,11 @@
 
 定 原值：典 为 {「乙」：2，「甲」：1}；
 
-定 言据响应 为 客户端.发（「/echo」，言据.序列化（原值），（言据.版本媒体类型 加 「; charset=utf-8」））；
+定 言据响应 为 客户端.发（「/echo」，言据.序列化（原值），言据.版本媒体类型 加 「; charset=utf-8」）；
 
 测试.相等（言据响应.状态码，200）；
 
-测试.相等（言据响应.首部值（「content-type」），（言据.版本媒体类型 加 「; charset=utf-8」））；
+测试.相等（言据响应.首部值（「content-type」），言据.版本媒体类型 加 「; charset=utf-8」）；
 
 测试.断言（言据.相同（言据.解析（字节.转文字（言据响应.正文）），原值），「言据正文须规范往返」）；
 
@@ -51,7 +51,7 @@
 测试.相等（客户端.发（「/limited」，言据.序列化（原值），言据.媒体类型）.状态码，400）；
 
 法 取接受（值：文） 则
-    定 首部：文 为 （「GET /negotiated HTTP/1.1\nHost: testserver\nAccept: 」 加 值）；
+    定 首部：文 为 「GET /negotiated HTTP/1.1\r\nHost: testserver\r\nAccept: 」 加 值；
     归 应用.处理（HTTP.解析请求头（首部））；
 终
 
@@ -65,7 +65,7 @@
 
 测试.相等（精确言据.状态码，200）；
 
-测试.相等（精确言据.首部值（「content-type」），（言据.版本媒体类型 加 「; charset=utf-8」））；
+测试.相等（精确言据.首部值（「content-type」），言据.版本媒体类型 加 「; charset=utf-8」）；
 
 测试.相等（精确言据.首部值（「vary」），「accept」）；
 
@@ -77,9 +77,9 @@
 
 测试.相等（取接受（「*/*」）.首部值（「content-type」），「application/json; charset=utf-8」）；
 
-测试.相等（取接受（「application/json; q=0.2, application/vnd.yanxu.yanju; version=1; q=0.8」）.首部值（「content-type」），（言据.版本媒体类型 加 「; charset=utf-8」））；
+测试.相等（取接受（「application/json; q=0.2, application/vnd.yanxu.yanju; version=1; q=0.8」）.首部值（「content-type」），言据.版本媒体类型 加 「; charset=utf-8」）；
 
-测试.相等（取接受（「application/json; q=0, */*; q=0.5」）.首部值（「content-type」），（言据.版本媒体类型 加 「; charset=utf-8」））；
+测试.相等（取接受（「application/json; q=0, */*; q=0.5」）.首部值（「content-type」），言据.版本媒体类型 加 「; charset=utf-8」）；
 
 测试.相等（取接受（「application/vnd.yanxu.yanju; q=0」）.状态码，406）；
 

@@ -11,9 +11,9 @@
 终
 
 法 请求为（应用，方法：文，路径：文，首部：典） 则
-    令 原文：文 为 （（（方法 加 「 」） 加 路径） 加 「 HTTP/1.1\nHost: testserver」）；
+    令 原文：文 为 方法 加 「 」 加 路径 加 「 HTTP/1.1\r\nHost: testserver」；
     逐 名称：文 于 键列（首部） 则
-        置 原文 为 （（（原文 加 「\n」） 加 名称） 加 （「: 」 加 首部【名称】））；
+        置 原文 为 原文 加 「\r\n」 加 名称 加 （「: 」 加 首部【名称】）；
     终
     归 应用.处理（HTTP.解析请求头（原文））；
 终
@@ -28,7 +28,7 @@
 
 定 令牌Cookie文：文 为 言枢.CSRF令牌Cookie（配置项，令牌）.渲染（）；
 
-测试.相等（令牌Cookie文，（（「__Host-yanxu-csrf=」 加 令牌） 加 「; Path=/; Secure; SameSite=Strict」））；
+测试.相等（令牌Cookie文，「__Host-yanxu-csrf=」 加 令牌 加 「; Path=/; Secure; SameSite=Strict」）；
 
 测试.相等（言枢.删除CSRF令牌Cookie（配置项）.渲染（），「__Host-yanxu-csrf=; Path=/; Max-Age=0; Secure; SameSite=Strict」）；
 
@@ -46,7 +46,7 @@
 
 测试.相等（请求为（应用，「GET」，「/change」，{「Sec-Fetch-Site」：「cross-site」}）.状态码，200）；
 
-定 有效首部：典 为 {「Origin」：「https://app.example.com」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}；
+定 有效首部：典 为 {「Origin」：「https://app.example.com」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}；
 
 定 有效响应 为 请求为（应用，「POST」，「/change」，有效首部）；
 
@@ -54,23 +54,23 @@
 
 测试.相等（字节.转文字（有效响应.正文），「ok」）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Referer」：「https://app.example.com/forms/edit?from=home」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，200）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Referer」：「https://app.example.com/forms/edit?from=home」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，200）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://evil.example」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://evil.example」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「null」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「null」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「X-CSRF-Token」：另一令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「X-CSRF-Token」：另一令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
 测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「X-CSRF-Token」：「short」，「Cookie」：「__Host-yanxu-csrf=short」}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「Referer」：「https://app.example.com/forms/edit」，「Sec-Fetch-Site」：「cross-site」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://app.example.com」，「Referer」：「https://app.example.com/forms/edit」，「Sec-Fetch-Site」：「cross-site」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
-测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://evil.example」，「Referer」：「https://app.example.com/forms/edit」，「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，403）；
+测试.相等（请求为（应用，「POST」，「/change」，{「Origin」：「https://evil.example」，「Referer」：「https://app.example.com/forms/edit」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，403）；
 
 定 仅来源配置 为 言枢.CSRF配置（）.加可信来源（「https://app.example.com」）.设要求令牌（假）；
 
@@ -90,7 +90,7 @@
 
 无来源应用.发（「/change」，成功）；
 
-测试.相等（请求为（无来源应用，「POST」，「/change」，{「X-CSRF-Token」：令牌，「Cookie」：（「__Host-yanxu-csrf=」 加 令牌）}）.状态码，200）；
+测试.相等（请求为（无来源应用，「POST」，「/change」，{「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}）.状态码，200）；
 
 令 已拒绝空来源配置：理 为 假；
 
@@ -132,4 +132,4 @@
 
 开发应用.发（「/change」，成功）；
 
-测试.相等（请求为（开发应用，「POST」，「/change」，{「Origin」：「http://localhost:8080」，「X-CSRF-Token」：令牌，「Cookie」：（「yanxu-csrf=」 加 令牌）}）.状态码，200）；
+测试.相等（请求为（开发应用，「POST」，「/change」，{「Origin」：「http://localhost:8080」，「X-CSRF-Token」：令牌，「Cookie」：「yanxu-csrf=」 加 令牌}）.状态码，200）；

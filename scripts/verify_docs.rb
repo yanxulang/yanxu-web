@@ -48,7 +48,7 @@ default_api = apis.find { |api| api.fetch("module") == "言序Web" }
 default_members = default_api.fetch("declarations").flat_map do |item|
   item.fetch("fields", []) + item.fetch("methods", [])
 end
-abort "言序Web公开成员应为 222，实际为 #{default_members.length}" unless default_members.length == 222
+abort "言序Web公开成员应为 232，实际为 #{default_members.length}" unless default_members.length == 232
 
 all_items = apis.flat_map do |api|
   api.fetch("declarations").flat_map do |item|
@@ -107,4 +107,4 @@ stale_hits = markdown_files.map do |file|
 end.compact
 abort "文档仍引用旧路径：\n#{stale_hits.join("\n")}" unless stale_hits.empty?
 
-puts "文档通过：#{markdown_files.length} 个 Markdown，77 个顶层声明，222 个默认模块成员"
+puts "文档通过：#{markdown_files.length} 个 Markdown，77 个顶层声明，232 个默认模块成员"
