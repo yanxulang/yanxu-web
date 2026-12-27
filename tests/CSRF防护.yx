@@ -10,7 +10,7 @@
     归 言枢.文字响应（「ok」）；
 终
 
-法 请求为（应用，方法：文，路径：文，首部：典） 则
+法 请求为（应用，方法：文，路径：文，首部：典<文，任意>） 则
     令 原文：文 为 方法 加 「 」 加 路径 加 「 HTTP/1.1\r\nHost: testserver」；
     逐 名称：文 于 键列（首部） 则
         置 原文 为 原文 加 「\r\n」 加 名称 加 （「: 」 加 首部【名称】）；
@@ -46,7 +46,7 @@
 
 测试.相等（请求为（应用，「GET」，「/change」，{「Sec-Fetch-Site」：「cross-site」}）.状态码，200）；
 
-定 有效首部：典 为 {「Origin」：「https://app.example.com」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}；
+定 有效首部：典<文，任意> 为 {「Origin」：「https://app.example.com」，「X-CSRF-Token」：令牌，「Cookie」：「__Host-yanxu-csrf=」 加 令牌}；
 
 定 有效响应 为 请求为（应用，「POST」，「/change」，有效首部）；
 
