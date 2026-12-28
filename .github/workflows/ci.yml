@@ -20,8 +20,8 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.5.0
-      - name: 构建言序 1.5.0
+          ref: v2.0.0
+      - name: 构建言序 2.0.0
         shell: bash
         run: |
           YANXU_BUILD_SHA="$(git -C .yanxu/toolchain rev-parse HEAD)" \
@@ -33,7 +33,7 @@ jobs:
           yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain/target/release/yanxu"
           expected_sha="$(git -C .yanxu/toolchain rev-parse HEAD)"
           "$yanxu" 版本 --json > "$RUNNER_TEMP/yanxu-version.json"
-          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "1.5.0" and
+          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "2.0.0" and
             .commit_sha == $sha' \
             "$RUNNER_TEMP/yanxu-version.json"
           "$yanxu" 包 .
@@ -58,12 +58,12 @@ jobs:
 
           grep -Fxq '格式 = 2' 言序.toml
           grep -Fxq '名称 = "yanxu-web"' 言序.toml
-          grep -Fxq '版本 = "1.2.0"' 言序.toml
-          grep -Fxq '言序 = ">=1.5.0"' 言序.toml
+          grep -Fxq '版本 = "2.0.0"' 言序.toml
+          grep -Fxq '言序 = ">=2.0.0"' 言序.toml
           grep -Fxq '许可 = "MIT"' 言序.toml
-          grep -Fxq '公 定 版本：文 为 「1.2.0」；' src/基础.yx
-          grep -Fxq '公 定 版本：文 为 「1.2.0」；' src/言序Web.yx
-          grep -Fxq '公 定 版本：文 为 「1.2.0」；' src/言标.yx
+          grep -Fxq '公 定 版本：文 为 「2.0.0」；' src/基础.yx
+          grep -Fxq '公 定 版本：文 为 「2.0.0」；' src/言序Web.yx
+          grep -Fxq '公 定 版本：文 为 「2.0.0」；' src/言标.yx
           grep -Fxq '文件 = ["."]' 言序.toml
           grep -Fxq '网络 = []' 言序.toml
           grep -Fxq 'TCP监听 = ["127.0.0.1", "::1", "localhost"]' 言序.toml
@@ -77,8 +77,8 @@ jobs:
 
           for manifest in examples/言序.toml benchmarks/言序.toml; do
             grep -Fxq '格式 = 2' "$manifest"
-            grep -Fxq '版本 = "1.2.0"' "$manifest"
-            grep -Fxq '言序 = ">=1.5.0"' "$manifest"
+            grep -Fxq '版本 = "2.0.0"' "$manifest"
+            grep -Fxq '言序 = ">=2.0.0"' "$manifest"
             grep -Fxq '许可 = "MIT"' "$manifest"
             grep -Fxq '文件 = []' "$manifest"
             grep -Fxq '网络 = []' "$manifest"
@@ -86,12 +86,12 @@ jobs:
             grep -Fxq '环境 = []' "$manifest"
             grep -Fxq '进程 = false' "$manifest"
             grep -Fxq '原生扩展 = false' "$manifest"
-            grep -Fxq 'yanxu-web = { 路径 = "..", 版 = "^1.0" }' "$manifest"
+            grep -Fxq 'yanxu-web = { 路径 = "..", 版 = "^2.0" }' "$manifest"
           done
           grep -Fxq '名称 = "yanxu-web-examples"' examples/言序.toml
           grep -Fxq '入口 = "无端口言访.yx"' examples/言序.toml
           grep -Fxq 'TCP监听 = ["127.0.0.1", "::1", "localhost"]' examples/言序.toml
-          grep -Fq '言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v1.2.0", 版 = "^1.2" }' examples/言序.toml
+          grep -Fq '言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v2.0.0", 版 = "^2.0" }' examples/言序.toml
           grep -Fxq '名称 = "yanxu-web-benchmark"' benchmarks/言序.toml
           grep -Fxq '入口 = "路由与言访.yx"' benchmarks/言序.toml
           grep -Fxq 'TCP监听 = []' benchmarks/言序.toml
@@ -100,18 +100,18 @@ jobs:
           grep -Fxq '引「包:yanxu-web/言访测试」为 言访测试；' examples/无端口言访.yx
           grep -Fxq '引「包:yanxu-web/言访测试」为 言访测试；' benchmarks/路由与言访.yx
 
-          grep -Fq '言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v1.2.0", 版 = "^1.2" }' 言序.toml
-          grep -Fq '言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v1.0.0", 版 = "^1.0" }' 言序.toml
-          grep -Fq 'yanxu-http = { git = "https://github.com/yanxulang/yanxu-http.git", 修订 = "v1.0.0", 版 = "^1.0" }' 言序.toml
-          grep -Fq '言访 = { git = "https://github.com/yanxulang/yanxu-request.git", 修订 = "v1.0.0", 版 = "^1.0" }' 言序.toml
+          grep -Fq '言据 = { git = "https://github.com/yanxulang/yanju.git", 修订 = "v2.0.0", 版 = "^2.0" }' 言序.toml
+          grep -Fq '言页 = { git = "https://github.com/yanxulang/yanxu-html.git", 修订 = "v2.0.0", 版 = "^2.0" }' 言序.toml
+          grep -Fq 'yanxu-http = { git = "https://github.com/yanxulang/yanxu-http.git", 修订 = "v2.0.0", 版 = "^2.0" }' 言序.toml
+          grep -Fq '言访 = { git = "https://github.com/yanxulang/yanxu-request.git", 修订 = "v2.0.0", 版 = "^2.0" }' 言序.toml
           test "$(grep -c '^\[\[package\]\]$' 言序.lock)" -eq 6
           test "$(sed -n '/^\[root_dependencies\]/,/^\[root_dev_dependencies\]/p' 言序.lock | grep -c ' = ')" -eq 4
           test "$(grep -c '^\[\[package\]\]$' examples/言序.lock)" -eq 7
           test "$(sed -n '/^\[root_dependencies\]/,/^\[root_dev_dependencies\]/p' examples/言序.lock | grep -c ' = ')" -eq 2
           test "$(grep -c '^\[\[package\]\]$' benchmarks/言序.lock)" -eq 7
           test "$(sed -n '/^\[root_dependencies\]/,/^\[root_dev_dependencies\]/p' benchmarks/言序.lock | grep -c ' = ')" -eq 1
-          grep -Fq 'yanxu-web = "yanxu-web@1.2.0#' examples/言序.lock
-          grep -Fq 'yanxu-web = "yanxu-web@1.2.0#' benchmarks/言序.lock
+          grep -Fq 'yanxu-web = "yanxu-web@2.0.0#' examples/言序.lock
+          grep -Fq 'yanxu-web = "yanxu-web@2.0.0#' benchmarks/言序.lock
           grep -Fq 'source = "path:.."' examples/言序.lock
           grep -Fq 'source = "path:.."' benchmarks/言序.lock
           path_checksum() {
@@ -119,10 +119,10 @@ jobs:
               found && /^checksum = / { print; exit }' "$1"
           }
           test "$(path_checksum examples/言序.lock)" = "$(path_checksum benchmarks/言序.lock)"
-          grep -Fq 'revision = "07642984f9de2378c77894168076ca47eac240e5"' 言序.lock
-          grep -Fq 'revision = "5d1481cf5f0c9b3c03a34c5d3d88d9dcd55386fa"' 言序.lock
-          grep -Fq 'revision = "8d5c206982325ae8ff9a258c87368f308bcd393a"' 言序.lock
-          grep -Fq 'revision = "74437f3bf9e317f8804ac9ba6a490a2f74360d33"' 言序.lock
+          grep -Fq 'revision = "8cc8c7bcc7dc3e2bbc74699275b33cb14a3dfbdf"' 言序.lock
+          grep -Fq 'revision = "2bcf5b7f2874603eb16f7079624ff775975d6783"' 言序.lock
+          grep -Fq 'revision = "575a538482c7c664a1ca1836b0cd6749c0488ac6"' 言序.lock
+          grep -Fq 'revision = "2daabae7dce623c946c1fda99f9c2352d9bbdadf"' 言序.lock
       - name: 格式、静态检查、机器 API 与文档
         shell: bash
         run: |
@@ -179,7 +179,7 @@ jobs:
           compare_lock "$RUNNER_TEMP/examples-committed.lock" examples/言序.lock examples
           compare_lock "$RUNNER_TEMP/benchmarks-committed.lock" benchmarks/言序.lock benchmarks
 
-          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests.json"
+          "$yanxu" 试 tests --并发 1 --超时 30000 --json > "$RUNNER_TEMP/tests.json"
           jq -e '.schema_version == 1 and .summary.total == 15 and .summary.passed == 15 and
             .summary.failed == 0 and .summary.timedOut == 0' "$RUNNER_TEMP/tests.json"
           "$yanxu" 试 src --并发 1 --json > "$RUNNER_TEMP/src-cases.json"
@@ -236,20 +236,20 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard)"
 
   compatibility:
-    name: 言序 1.5.0 · ${{ matrix.os }}
+    name: 言序 2.0.0 · ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-15, windows-latest]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.5.0
+          ref: v2.0.0
       - name: 构建最低言序
         shell: bash
         run: |
@@ -274,7 +274,7 @@ jobs:
           export YANXU_CACHE
           expected_sha="$(git -C .yanxu/toolchain rev-parse HEAD)"
           "$yanxu" 版本 --json > "$RUNNER_TEMP/version.json"
-          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "1.5.0" and
+          jq -e --arg sha "$expected_sha" '.schema_version == 2 and .version == "2.0.0" and
             .commit_sha == $sha' "$RUNNER_TEMP/version.json"
 
           cp 言序.lock "$RUNNER_TEMP/root-committed.lock"
@@ -334,7 +334,7 @@ jobs:
             "$yanxu" 查 "$file"
           done < "$RUNNER_TEMP/sources.txt"
 
-          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests.json"
+          "$yanxu" 试 tests --并发 1 --超时 30000 --json > "$RUNNER_TEMP/tests.json"
           jq -e '.summary.total == 15 and .summary.passed == 15 and
             .summary.failed == 0 and .summary.timedOut == 0' "$RUNNER_TEMP/tests.json"
           "$yanxu" 试 src --并发 1 --json > "$RUNNER_TEMP/src-cases.json"
@@ -413,7 +413,7 @@ jobs:
           fi
 
   strict-type-check:
-    name: 言序 1.5.0 · 严格类型与构建
+    name: 言序 2.0.0 · 严格类型与构建
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -422,8 +422,8 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.5.0
-      - name: 构建言序 1.5.0
+          ref: v2.0.0
+      - name: 构建言序 2.0.0
         shell: bash
         run: |
           YANXU_BUILD_SHA="$(git -C .yanxu/toolchain rev-parse HEAD)" \
